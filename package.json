@@ -1,6 +1,6 @@
 {
   "name": "@naviedu/tinymce-paste-from-word-plugin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "TinyMCE 6.x Plugin to add support for pasting from Microsoft Word documents",
   "keywords": [
     "tinymce",
@@ -20,7 +20,7 @@
   "license": "LGPL-2.1",
   "author": "Pangaea Information Technologies, Ltd.",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "scripts": {
     "build": "webpack build --mode production --config webpack.config.js",
     "build-lib": "webpack build --mode production --config webpack-lib.config.js",
@@ -31,7 +31,7 @@
     "format:fix": "prettier --write ."
   },
   "dependencies": {
-    "tinymce": "^7.7.1"
+    "tinymce": "6.8.5"
   },
   "files": [
     "dist"
@@ -68,5 +68,6 @@
   "engines": {
     "node": ">=16.0.0",
     "npm": ">=8.0.0"
-  }
+  },
+  "packageManager": "yarn@1.22.22"
 }
