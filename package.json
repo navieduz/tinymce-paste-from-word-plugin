@@ -66,8 +66,7 @@
     "tinymce": "6.8.5"
   },
   "engines": {
-    "node": ">=16.0.0",
-    "npm": ">=8.0.0"
+    "node": ">=24 <25"
   },
-  "packageManager": "yarn@1.22.22"
+  "packageManager": "pnpm@11.28.2"
 }

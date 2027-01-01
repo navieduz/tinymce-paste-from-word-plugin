@@ -14,27 +14,31 @@ permissions:
 
 jobs:
   build-and-test:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' &&
+      !github.event.pull_request.draft)
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
         with:
           clean: true
+      - uses: pnpm/action-setup@v4
+        with:
+          standalone: true
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
-          cache: "npm"
+          cache: "pnpm"
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
-      - run: npm run format:check
+      - run: pnpm run format:check
 
-      - run: npm run build
+      - run: pnpm run build
 
-      - run: npm run build-lib
+      - run: pnpm run build-lib
 
-      - run: npm run lint
+      - run: pnpm run lint
 
-      - run: npm run coverage
+      - run: pnpm run coverage

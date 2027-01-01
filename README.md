@@ -61,9 +61,9 @@ easily modify these for any other NodeJS-based project.
 1. Add the TinyMCE and TinyMCE Paste from Word Plugin projects to your package management:
 
 ```bash
-npx create-react-app tinymce-react-demo
+pnpm dlx create-react-app tinymce-react-demo
 cd tinymce-react-demo
-npm install --save @tinymce/tinymce-react @pangaeatech/tinymce-paste-from-word-lib
+pnpm add @tinymce/tinymce-react @pangaeatech/tinymce-paste-from-word-lib
 ```
 
 2. Using a text editor, open ./src/App.js and replace the contents with:

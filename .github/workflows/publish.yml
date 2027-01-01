@@ -15,23 +15,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           clean: true
+      - uses: pnpm/action-setup@v4
+        with:
+          standalone: true
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
-          cache: "npm"
+          cache: "pnpm"
 
       - run: |
           VER=`echo "${{ github.ref }}" | sed -e 's/refs\/tags\/v//'`
           sed -i "s/^ *\"version\": \".*\", *$/  \"version\": \"$VER\",/" package.json
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
-      - run: npm run build
+      - run: pnpm run build
 
       - run: |
           cp types/src/main.d.ts dist/index.d.ts
-          cp package.json README.md LICENSE dist/
+          cp README.md LICENSE dist/
+          node -e 'const fs = require("node:fs"); const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")); pkg.main = "./index.js"; pkg.types = "./index.d.ts"; pkg.files = ["index.js", "index.d.ts"]; delete pkg.scripts; fs.writeFileSync("dist/package.json", JSON.stringify(pkg, null, 2) + "\n");'
 
       - uses: JS-DevTools/npm-publish@v3
         with:
@@ -39,14 +43,15 @@ jobs:
           package: "dist"
           access: "public"
 
-      - run: npm run build-lib
+      - run: pnpm run build-lib
 
       - run: |
+          cp types/src/plugin/*.d.ts lib/
           cp types/src/plugin/lib.d.ts lib/index.d.ts
           cp package.json README.md LICENSE lib/
 
       - run: |
-          sed -i 's/@pangaeatech\/tinymce-paste-from-word-plugin/@pangaeatech\/tinymce-paste-from-word-lib/' lib/package.json
+          node -e 'const fs = require("node:fs"); const pkg = JSON.parse(fs.readFileSync("lib/package.json", "utf8")); pkg.name = pkg.name.replace(/-plugin$/, "-lib"); pkg.main = "./index.js"; pkg.types = "./index.d.ts"; pkg.files = ["index.js", "*.d.ts"]; delete pkg.scripts; fs.writeFileSync("lib/package.json", JSON.stringify(pkg, null, 2) + "\n");'
 
       - uses: JS-DevTools/npm-publish@v3
         with:

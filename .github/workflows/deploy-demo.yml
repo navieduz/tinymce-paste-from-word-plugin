@@ -13,22 +13,29 @@ permissions:
 
 jobs:
   build_and_deploy_job:
-    if: (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed' && !github.event.pull_request.draft && !startsWith(github.event.pull_request.title, '[Dev') && !startsWith(github.event.pull_request.title, 'WIP ') && !startsWith(github.event.pull_request.title, '[Build')))
+    if: (github.event_name == 'push' || (github.event_name == 'pull_request' &&
+      github.event.action != 'closed' && !github.event.pull_request.draft &&
+      !startsWith(github.event.pull_request.title, '[Dev') &&
+      !startsWith(github.event.pull_request.title, 'WIP ') &&
+      !startsWith(github.event.pull_request.title, '[Build')))
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: true
+      - uses: pnpm/action-setup@v4
+        with:
+          standalone: true
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
-          cache: "npm"
+          cache: "pnpm"
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
-      - run: npm run build
+      - run: pnpm run build
 
       - run: cp dist/index.js demo/plugin.js
 

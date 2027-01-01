@@ -15,11 +15,14 @@
       tinymce.init({
         selector: "#editor",
         external_plugins: {
-          'paste_from_word': 'http://127.0.0.1:5500/demo/plugins/paste_from_word/plugin.min.js'
+          paste_from_word:
+            "http://127.0.0.1:5500/demo/plugins/paste_from_word/plugin.min.js",
         },
-        plugins: "paste_from_word" + ' accordion preview importcss searchreplace autolink autosave save directionality code ' +
-        'visualblocks visualchars fullscreen image link media codesample table charmap pagebreak ' +
-        'nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons',
+        plugins:
+          "paste_from_word" +
+          " accordion preview importcss searchreplace autolink autosave save directionality code " +
+          "visualblocks visualchars fullscreen image link media codesample table charmap pagebreak " +
+          "nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons",
         paste_webkit_styles: "all",
         paste_remove_styles_if_webkit: false,
       });

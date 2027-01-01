@@ -5,7 +5,7 @@ const tsDemoSourceFile = path.resolve("demo/ts/Demo.ts");
 const jsDemoDestFile = path.resolve("scratch/compiled/demo.js");
 
 module.exports = {
-//   plugins: [new MiniCssExtractPlugin({})],
+  //   plugins: [new MiniCssExtractPlugin({})],
   mode: "development",
   watch: true,
   entry: tsDemoSourceFile,
